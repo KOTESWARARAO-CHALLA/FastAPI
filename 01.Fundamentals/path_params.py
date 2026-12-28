@@ -12,7 +12,7 @@ student_id: int	Declares parameter as integer
 return	Returns the received value
 -----------------------------------------------------------'''
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 import pandas as pd 
 df=pd.read_csv(r'C:\Users\91709\Desktop\Ai Learning\20 - FastAPI\customers-100.csv')
 app = FastAPI()
@@ -24,16 +24,3 @@ def get_customer(id:int):
         return {'msg':'customer is not found'}
     return customer.to_dict(orient="records")[0]
 
-
-# from fastapi import FastAPI, HTTPException
-# import pandas as pd
-
-# df = pd.read_csv(r"C:\Users\91709\Desktop\Ai Learning\20 - FastAPI\customers-100.csv")
-# app = FastAPI()
-
-# @app.get("/customers/{id}")
-# def get_customer(id: int):
-#     result = df[df["Customer_Id"] == id]
-#     if result.empty:
-#         raise HTTPException(status_code=404, detail="Customer not found")
-#     return result.to_dict(orient="records")[0]
